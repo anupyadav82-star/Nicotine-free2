@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quit Tobacco Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =======================
+   GLOBAL / THEMES
+   =======================*/
+:root {
+  --bg: #111;
+  --card: #1e1e1e;
+  --text: #fff;
+  --accent: #4caf50;
+  --font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size);
+}
+
+/* screens */
+.screen { display: none; padding: 20px; }
+.active { display: block; }
+
+/* buttons */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: #000;
+  font-weight: bold;
+  font-size: var(--font-size);
+}
+
+/* card */
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  background: #333;
+  color: #fff;
+  border: none;
+}
+.tab-active {
+  background: var(--accent);
+  color: #000;
+}
+
+/* profile image */
+.profile-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========================================
+     SCREEN 1 — WELCOME
+======================================== -->
+<div id="screen1" class="screen active">
+  <h2>I am free from nicotine "disease"</h2>
+  <p>One day • One decision</p>
+  <button onclick="goToScreen(2)">ENTER YOUR JOURNEY</button>
+</div>
+
+<!-- ========================================
+     SCREEN 2 — TRACKER
+======================================== -->
+<div id="screen2" class="screen">
+
+  <div class="card">
+    <div style="display:flex; gap:15px; align-items:center;">
+      <img id="profileImg" class="profile-img" src="">
+      <h3 id="profileName">Friend</h3>
+    </div>
+
+    <h2>QUIT JOURNEY</h2>
+
+    <p><b>Days Tobacco-Free:</b> <span id="daysFree">0</span></p>
+    <p><b>Health Regained:</b> <span id="timeFree">0 hours 0 minutes</span></p>
+    <p><b>Money Saved:</b> ₹<span id="moneySaved">0</span></p>
+    <p><b>Urges Handled:</b> <span id="urgeCount">0</span></p>
+    <p><b>Quit Date:</b> <span id="quitDate">-</span></p>
+  </div>
+
+  <button onclick="goToScreen(3)">CONTINUE</button>
+</div>
+
+<!-- ========================================
+     SCREEN 3 — MAIN APP (TABS)
+======================================== -->
+<div id="screen3" class="screen">
+
+  <div class="tabs">
+    <button class="tab-btn tab-active" onclick="openTab('home')">Home</button>
+    <button class="tab-btn" onclick="openTab('urges')">Urges</button>
+    <button class="tab-btn" onclick="openTab('motivate')">Motivator</button>
+    <button class="tab-btn" onclick="openTab('aware')">Awareness</button>
+    <button class="tab-btn" onclick="openTab('mindgym')">MindGym</button>
+    <button class="tab-btn" onclick="openTab('settings')">Settings</button>
+  </div>
+
+  <!-- HOME TAB -->
+  <div id="home" class="tab card">
+    <h3>Aaj Ka Focus</h3>
+    <p id="lastUrge">No urges yet.</p>
+    <button onclick="handleUrge()">I defeated an urge</button>
+  </div>
+
+  <!-- URGES TAB -->
+  <div id="urges" class="tab card" style="display:none;">
+    <h3>Your Urges Log</h3>
+    <ul id="urgeList"></ul>
+  </div>
+
+  <!-- MOTIVATOR TAB -->
+  <div id="motivate" class="tab card" style="display:none;">
+    <h3>Daily Motivation</h3>
+    <p>You are stronger than any urge. Keep going!</p>
+  </div>
+
+  <!-- AWARENESS TAB -->
+  <div id="aware" class="tab card" style="display:none;">
+    <h3>Harmful Chemicals in Gutkha/Tobacco</h3>
+
+    <ul>
+      <li>Nicotine</li>
+      <li>TSNAs (very high cancer risk)</li>
+      <li>Arsenic</li>
+      <li>Lead</li>
+      <li>Cadmium</li>
+      <li>Ammonia</li>
+      <li>Formaldehyde</li>
+      <li>Benzene</li>
+      <li>Polonium-210 (radioactive)</li>
+      <li>Hydrogen cyanide</li>
+      <li>Tar residues</li>
+      <li>Acrolein</li>
+    </ul>
+
+    <h3>Body Effects</h3>
+    <ul>
+      <li>Heart strain</li>
+      <li>High blood pressure</li>
+      <li>Brain dependency</li>
+      <li>Cancer risk</li>
+      <li>Teeth/gums damage</li>
+      <li>Immunity weak</li>
+      <li>Taste loss</li>
+      <!-- Lungs effect intentionally removed -->
+    </ul>
+  </div>
+
+  <!-- MINDGYM TAB -->
+  <div id="mindgym" class="tab card" style="display:none;">
+    <h3>MindGym Tools</h3>
+    <p>Short breathing resets, thought reframing, urge surfing, emotional control techniques.</p>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div id="settings" class="tab card" style="display:none;">
+    <h3>Profile</h3>
+    <input id="nameInput" placeholder="Your Name">
+    <input id="imgInput" type="text" placeholder="Image URL">
+    <button onclick="saveProfile()">Save Profile</button>
+
+    <h3>Theme</h3>
+    <select id="themeSelect" onchange="applyTheme()">
+      <option value="dark">Deep Dark</option>
+      <option value="white">Light Off-White</option>
+      <option value="blue">Light Blue</option>
+      <option value="green">Light Green</option>
+    </select>
+
+    <h3>Font Size</h3>
+    <input type="range" id="fontSlider" min="12" max="24" value="16" oninput="applyFontSize()">
+
+    <h3>Quit Plan</h3>
+    <input id="quitDateInput" type="date">
+    <input id="costInput" type="number" placeholder="Daily Tobacco Cost (₹)">
+    <button onclick="saveQuitPlan()">Save Plan</button>
+  </div>
+
+</div>
+
+<script>
+/* ======================================================
+   SCREEN CONTROL
+======================================================*/
+function goToScreen(n) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen"+n).classList.add("active");
+  if (n === 2) updateTracker();
+}
+
+/* ======================================================
+   TABS CONTROL
+======================================================*/
+function openTab(id) {
+  document.querySelectorAll(".tab").forEach(t => t.style.display = "none");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("tab-active"));
+  document.getElementById(id).style.display = "block";
+  event.target.classList.add("tab-active");
+}
+
+/* ======================================================
+   PROFILE SAVE
+======================================================*/
+function saveProfile() {
+  localStorage.name = document.getElementById("nameInput").value;
+  localStorage.image = document.getElementById("imgInput").value;
+  alert("Profile Saved");
+  updateTracker();
+}
+
+/* ======================================================
+   QUIT PLAN SAVE
+======================================================*/
+function saveQuitPlan() {
+  localStorage.quitDate = document.getElementById("quitDateInput").value;
+  localStorage.cost = document.getElementById("costInput").value;
+  alert("Quit Plan Saved");
+  updateTracker();
+}
+
+/* ======================================================
+   UPDATE TRACKER SCREEN
+======================================================*/
+function updateTracker() {
+  let name = localStorage.name || "Friend";
+  let img = localStorage.image || "";
+  let quitDate = localStorage.quitDate;
+  let cost = Number(localStorage.cost || 0);
+  let urges = Number(localStorage.urges || 0);
+
+  document.getElementById("profileName").innerText = name;
+  document.getElementById("profileImg").src = img;
+
+  if (!quitDate) return;
+
+  let quit = new Date(quitDate);
+  let now = new Date();
+  let diff = now - quit;
+
+  let days = Math.floor(diff / (1000*60*60*24));
+  let hours = Math.floor(diff / (1000*60*60)) % 24;
+  let minutes = Math.floor(diff / (1000*60)) % 60;
+
+  document.getElementById("daysFree").innerText = days;
+  document.getElementById("timeFree").innerText = hours + " hours " + minutes + " minutes";
+  document.getElementById("moneySaved").innerText = days * cost;
+  document.getElementById("urgeCount").innerText = urges;
+  document.getElementById("quitDate").innerText = quitDate;
+}
+
+/* ======================================================
+   HANDLE URGE
+======================================================*/
+function handleUrge() {
+  let now = new Date().toLocaleString();
+  let list = JSON.parse(localStorage.urgeList || "[]");
+  list.push(now);
+  localStorage.urgeList = JSON.stringify(list);
+
+  localStorage.urges = Number(localStorage.urges || 0) + 1;
+
+  document.getElementById("lastUrge").innerText = "You defeated an urge now!";
+  loadUrges();
+  updateTracker();
+}
+
+/* LOAD URGES LIST */
+function loadUrges() {
+  let list = JSON.parse(localStorage.urgeList || "[]");
+  document.getElementById("urgeList").innerHTML =
+    list.map(i => `<li>${i}</li>`).join("");
+}
+
+/* ======================================================
+   THEME SYSTEM
+======================================================*/
+function applyTheme() {
+  let t = document.getElementById("themeSelect").value;
+
+  if (t === "dark") {
+    document.documentElement.style.setProperty("--bg","#111");
+    document.documentElement.style.setProperty("--card","#1e1e1e");
+    document.documentElement.style.setProperty("--text","#fff");
+  }
+  if (t === "white") {
+    document.documentElement.style.setProperty("--bg","#f3f3f3");
+    document.documentElement.style.setProperty("--card","#fff");
+    document.documentElement.style.setProperty("--text","#000");
+  }
+  if (t === "blue") {
+    document.documentElement.style.setProperty("--bg","#d7eaff");
+    document.documentElement.style.setProperty("--card","#ffffff");
+    document.documentElement.style.setProperty("--text","#000");
+  }
+  if (t === "green") {
+    document.documentElement.style.setProperty("--bg","#dfffe0");
+    document.documentElement.style.setProperty("--card","#ffffff");
+    document.documentElement.style.setProperty("--text","#000");
+  }
+}
+
+/* ======================================================
+   FONT SIZE SYSTEM
+======================================================*/
+function applyFontSize() {
+  let size = document.getElementById("fontSlider").value;
+  document.documentElement.style.setProperty("--font-size", size + "px");
+}
+
+/* INITIAL LOAD */
+loadUrges();
+updateTracker();
+</script>
+
+</body>
+</html>
